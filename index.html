@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Abhi♡Navya</title>
+</head>
+
+<body>
+  <div class="rotate-notice" id="rotateNotice" role="alert" aria-live="polite">
+    <div class="rotate-notice__card">
+      <h2>Rotate your phone</h2>
+      <p>Use landscape mode while turning pages to view every image without cutoff or extra padding.</p>
+    </div>
+  </div>
+
+  <div class="flipbook">
+    <div class="hard">My Pokemon Gallery <small>~ HankTheTank</small></div>
+    <div class="hard"></div>
+    <div>
+      <small>Lets Look At Some Amazing Pokemon ❤️</small>
+      <small>Gotta Catch 'Em All</small>
+    </div>
+    <div>
+      <img src="images/img-1.png" alt="" />
+      <small> Charmandar </small>
+    </div>
+    <div>
+      <img src="images/img-2.png" alt="" />
+      <small> Arbok </small>
+    </div>
+    <div>
+      <img src="images/img-3.png" alt="" />
+      <small> Pikachu </small>
+    </div>
+    <div>
+      <img src="images/img-4.png" alt="" />
+      <small> Mew </small>
+    </div>
+    <div>
+      <img src="images/img-5.png" alt="" />
+      <small> Darkrai </small>
+    </div>
+    <div class="hard"></div>
+    <div class="hard">Thank You <small>~ HankTheTank</small></div>
+  </div>
+
+  <script src="jquery.js"></script>
+  <script src="turn.js"></script>
+  <script>
+    (function () {
+      var $flipbook = $(".flipbook");
+      var BOOK_RATIO = 1000 / 600;
+      var mobileQuery = window.matchMedia("(max-width: 900px)");
+      var portraitQuery = window.matchMedia("(orientation: portrait)");
+
+      function getBookSize() {
+        var viewportWidth = window.innerWidth;
+        var viewportHeight = window.innerHeight;
+        var edgeSpacing = viewportWidth <= 900 ? 10 : 20;
+        var maxWidth = viewportWidth - edgeSpacing * 2;
+        var maxHeight = viewportHeight - edgeSpacing * 2;
+        var width = Math.min(1000, maxWidth, maxHeight * BOOK_RATIO);
+        var height = width / BOOK_RATIO;
+
+        return {
+          width: Math.max(320, Math.floor(width)),
+          height: Math.max(190, Math.floor(height))
+        };
+      }
+
+      function shouldShowRotateNotice() {
+        return mobileQuery.matches && portraitQuery.matches;
+      }
+
+      function updateLayout() {
+        var showRotateNotice = shouldShowRotateNotice();
+        document.body.classList.toggle("show-rotate-notice", showRotateNotice);
+
+        if (showRotateNotice) {
+          return;
+        }
+
+        var size = getBookSize();
+
+        if (!$flipbook.data("initialized")) {
+          $flipbook.turn({
+            width: size.width,
+            height: size.height,
+            autoCenter: true
+          });
+          $flipbook.data("initialized", true);
+        } else {
+          $flipbook.turn("size", size.width, size.height);
+          $flipbook.turn("center");
+        }
+      }
+
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener("change", updateLayout);
+        portraitQuery.addEventListener("change", updateLayout);
+      } else {
+        mobileQuery.addListener(updateLayout);
+        portraitQuery.addListener(updateLayout);
+      }
+
+      window.addEventListener("resize", updateLayout);
+      window.addEventListener("orientationchange", updateLayout);
+      updateLayout();
+    })();
+  </script>
+</body>
+
+</html>
